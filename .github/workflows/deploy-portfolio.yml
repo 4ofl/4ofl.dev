@@ -1,0 +1,67 @@
+name: Deploy portfolio
+run-name: Publish ${{ inputs.version }} on 4ofl.dev
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Portfolio to publish on 4ofl.dev
+        required: true
+        type: choice
+        options:
+          - minimal
+          - classic
+
+concurrency:
+  group: portfolio-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    if: github.ref == 'refs/heads/main' && (inputs.version == 'classic' || inputs.version == 'minimal')
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.source.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v4
+        id: source
+        with:
+          ref: refs/heads/${{ inputs.version }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Publish the tested tree and retain production workflows
+        env:
+          VERSION: ${{ inputs.version }}
+          SOURCE: ${{ needs.test.outputs.sha }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin "refs/heads/$VERSION"
+          test "$(git rev-parse FETCH_HEAD)" = "$SOURCE"
+          git read-tree "$SOURCE"
+          git restore --source=HEAD --staged -- .github
+          if git diff --cached --quiet; then
+            echo "main already matches $VERSION ($SOURCE)." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Publish $VERSION from $SOURCE"
+          git push origin HEAD:refs/heads/main
+          echo "Published $VERSION to main at $(git rev-parse HEAD). Check Workers Builds for deployment status." >> "$GITHUB_STEP_SUMMARY"
+
