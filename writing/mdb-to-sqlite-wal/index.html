@@ -1,44 +1,19 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Reverse-Engineering 2013 MS Access MDBs to SQLite WAL in .NET 8 · aby mathew</title>
-    <meta name="theme-color" content="#0b0b0d" />
-    <meta name="description" content="Migrating 1,405 members from a legacy Microsoft Access database into an offline-first SQLite WAL runtime using .NET 8 x86 P/Invoke." />
-    <link rel="canonical" href="https://4ofl.dev/writing/mdb-to-sqlite-wal/" />
-    <meta property="og:type" content="article" />
-    <meta property="og:url" content="https://4ofl.dev/writing/mdb-to-sqlite-wal/" />
-    <meta property="og:title" content="Reverse-Engineering 2013 MS Access MDBs to SQLite WAL in .NET 8" />
-    <meta property="og:description" content="A practical case study in migrating legacy JET engine databases to high-concurrency local SQLite storage without data corruption." />
-    <meta property="og:image" content="https://4ofl.dev/assets/social-card.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://4ofl.dev/assets/social-card.png" />
-    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/css/style.css" />
-  </head>
-  <body class="pj">
-    <a class="skip" href="#main">skip to content</a>
-    <header class="bar">
-      <div class="bar-inner">
-        <a class="logo" href="/">4ofl<i>.dev</i></a>
-        <nav class="pj-nav">
-          <a href="/#work">work</a>
-          <a href="/writing/">writing</a>
-          <a href="/#about">about</a>
-          <a href="/#contact">contact</a>
-        </nav>
-      </div>
-    </header>
-
-    <main id="main">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://4ofl.dev/writing/mdb-to-sqlite-wal/">
+<meta name="description" content="Getting 1,405 member records out of a 2013 Access file and into SQLite.">
+<title>Moving a gym off Access — Aby Mathew</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/pages.css">
+<a class="skip" href="#main">Skip to content</a>
+<header><a href="/"><strong>4ofl.dev</strong></a><nav><a href="/#work">Projects</a><a href="/writing/">Writing</a><a href="mailto:aby@4ofl.dev">Email</a></nav></header>
+<main id="main">
       <section class="pj-top">
-        <a class="k dim" href="/writing/">← all writing</a>
-        <h1 class="pj-title writing-title">mdb to sqlite wal</h1>
-        <p class="sub">How to safely extract 1,405 member records from a corrupt 2013 JET database into an atomic, high-concurrency SQLite store in .NET 8.</p>
+        <a class="k dim" href="/writing/">← Writing</a>
+        <h1 class="pj-title writing-title">Moving a gym off Access</h1>
+        <p class="sub">Getting 1,405 member records out of a 2013 Access file and into SQLite.</p>
         <p class="k dim">2026-10-26 · 8 min read · database internals &amp; .net</p>
       </section>
 
@@ -237,12 +212,6 @@ PRAGMA synchronous = NORMAL;</code></pre>
         <a class="pj-next" href="/writing/">← return to writing</a>
       </section>
     </main>
+<footer><a href="/">Aby Mathew</a><a href="mailto:aby@4ofl.dev">aby@4ofl.dev</a></footer>
 
-    <footer class="k dim">
-      <span>© 2026 aby mathew · <span class="avail">summer/fall '26</span></span>
-    </footer>
-    <script src="/js/lenis.min.js" defer></script>
-    <script src="/js/common.js" defer></script>
-  </body>
 </html>
-

@@ -1,50 +1,24 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>june · aby mathew · 4ofl</title>
-    <meta name="theme-color" content="#0b0b0d" />
-    <meta name="description" content="june · hardened Discord bot with built-in node:sqlite, socket IP pinning, and ReDoS worker watchdog." />
-    <link rel="canonical" href="https://4ofl.dev/work/june/" />
-    <meta property="og:type" content="article" />
-    <meta property="og:url" content="https://4ofl.dev/work/june/" />
-    <meta property="og:title" content="june · 4ofl" />
-    <meta property="og:description" content="june · hardened Discord bot with built-in node:sqlite, socket IP pinning, and ReDoS worker watchdog." />
-    <meta property="og:image" content="https://4ofl.dev/assets/og-june.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://4ofl.dev/assets/og-june.png" />
-    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/css/style.css" />
-    <noscript><style>.arch .n{opacity:1}.arch path{stroke-dashoffset:0}</style></noscript>
-  </head>
-  <body class="pj">
-    <a class="skip" href="#main">skip to content</a>
-    <header class="bar">
-      <div class="bar-inner">
-        <a class="logo" href="/">4ofl<i>.dev</i></a>
-        <nav class="pj-nav">
-          <a href="/#work">work</a>
-          <a href="/writing/">writing</a>
-          <a href="/#about">about</a>
-          <a href="/#contact">contact</a>
-        </nav>
-      </div>
-    </header>
-
-    <main id="main">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://4ofl.dev/work/june/">
+<meta name="description" content="A Discord bot with a habit of finding edge cases. The one that took the longest to spot was a connection that looked open after it stopped carrying messages.">
+<title>June — Aby Mathew</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/pages.css">
+<a class="skip" href="#main">Skip to content</a>
+<header><a href="/"><strong>4ofl.dev</strong></a><nav><a href="/#work">Projects</a><a href="/writing/">Writing</a><a href="mailto:aby@4ofl.dev">Email</a></nav></header>
+<main id="main">
       <section class="pj-top">
-        <a class="k dim" href="/#work">← all work</a>
-        <h1 class="pj-title">june</h1>
-        <p class="sub">A hardened Discord application with zero C++ database dependencies, socket-level SSRF pinning, and isolated ReDoS watchdogs.</p>
+        <a class="k dim" href="/#work">← Projects</a>
+        <h1 class="pj-title">June</h1>
+        <p class="sub">A Discord bot with a habit of finding edge cases. The one that took the longest to spot was a connection that looked open after it stopped carrying messages.</p>
         <p class="k"><em class="st st-live">live</em></p>
       </section>
 
       <section class="pj-sec">
-        <h2 class="k head"><span>facts</span></h2>
+        <h2 class="k head"><span>Project details</span></h2>
         <dl>
           <div class="r"><dt>what</dt><dd>discord application · infrastructure &amp; utilities</dd></div>
           <div class="r"><dt>runtime</dt><dd>node.js 22 lts · commonjs · native v8</dd></div>
@@ -58,76 +32,72 @@
       </section>
 
       <section class="pj-sec">
-        <h2 class="k head"><span>architecture</span><span>gateway state machine, concurrency semaphores &amp; isolated runtimes</span></h2>
+        <h2 class="k head"><span>How it fits together</span></h2>
         <div class="arch-wrap" tabindex="0" role="region" aria-label="architecture diagram (scrollable)">
           <svg class="arch " viewBox="0 0 960 280" role="img" aria-label="june: discord gateway to heartbeat &amp; sharding to interaction guards to worker threads and node:sqlite">
           <!-- Top Row -->
-          <g class="n" data-d="0">
-            <rect x="30" y="40" width="180" height="72" rx="10"/>
+          <g class="n">
+            <rect x="30" y="40" width="180" height="72"/>
             <text x="120" y="74" text-anchor="middle">discord gateway</text>
             <text class="sub" x="120" y="90" text-anchor="middle">v10 ws · guild intent</text>
           </g>
-          <path d="M210 76 L262 76" pathLength="1" data-d="250"/>
-          <polygon class="n ah" points="270,76 262,71.5 262,80.5" data-d="800"/>
+          <path d="M210 76 L262 76" pathLength="1"/>
+          <polygon class="n ah" points="270,76 262,71.5 262,80.5"/>
 
-          <g class="n" data-d="500">
-            <rect x="270" y="40" width="190" height="72" rx="10"/>
+          <g class="n">
+            <rect x="270" y="40" width="190" height="72"/>
             <text x="365" y="74" text-anchor="middle">heartbeat &amp; shard 0</text>
             <text class="sub" x="365" y="90" text-anchor="middle">singleton task owner</text>
           </g>
-          <path d="M460 76 L512 76" pathLength="1" data-d="750"/>
-          <polygon class="n ah" points="520,76 512,71.5 512,80.5" data-d="1300"/>
+          <path d="M460 76 L512 76" pathLength="1"/>
+          <polygon class="n ah" points="520,76 512,71.5 512,80.5"/>
 
-          <g class="n" data-d="1000">
-            <rect x="520" y="40" width="190" height="72" rx="10"/>
+          <g class="n">
+            <rect x="520" y="40" width="190" height="72"/>
             <text x="615" y="74" text-anchor="middle">interaction guard</text>
             <text class="sub" x="615" y="90" text-anchor="middle">concurrency semaphores</text>
           </g>
-          <path d="M710 76 L762 76" pathLength="1" data-d="1250"/>
-          <polygon class="n ah" points="770,76 762,71.5 762,80.5" data-d="1800"/>
+          <path d="M710 76 L762 76" pathLength="1"/>
+          <polygon class="n ah" points="770,76 762,71.5 762,80.5"/>
 
-          <g class="n" data-d="1500">
-            <rect x="770" y="40" width="160" height="72" rx="10"/>
+          <g class="n">
+            <rect x="770" y="40" width="160" height="72"/>
             <text x="850" y="74" text-anchor="middle">node:sqlite</text>
             <text class="sub" x="850" y="90" text-anchor="middle">wal · zero C++ deps</text>
           </g>
 
           <!-- Vertical Branches to Bottom Row -->
-          <path d="M365 112 L365 162" pathLength="1" data-d="1000"/>
-          <polygon class="n ah" points="365,170 360.5,162 369.5,162" data-d="1500"/>
+          <path d="M365 112 L365 162" pathLength="1"/>
+          <polygon class="n ah" points="365,170 360.5,162 369.5,162"/>
 
-          <g class="n" data-d="1200">
-            <rect x="270" y="170" width="190" height="72" rx="10"/>
+          <g class="n">
+            <rect x="270" y="170" width="190" height="72"/>
             <text x="365" y="204" text-anchor="middle">socket ip pinning</text>
             <text class="sub" x="365" y="220" text-anchor="middle">anti-ssrf / toctou</text>
           </g>
 
-          <path d="M615 112 L615 162" pathLength="1" data-d="1500"/>
-          <polygon class="n ah" points="615,170 610.5,162 619.5,162" data-d="2000"/>
+          <path d="M615 112 L615 162" pathLength="1"/>
+          <polygon class="n ah" points="615,170 610.5,162 619.5,162"/>
 
-          <g class="n" data-d="1700">
-            <rect x="520" y="170" width="190" height="72" rx="10"/>
+          <g class="n">
+            <rect x="520" y="170" width="190" height="72"/>
             <text x="615" y="204" text-anchor="middle">worker threads</text>
             <text class="sub" x="615" y="220" text-anchor="middle">500ms watchdog (redos)</text>
           </g>
 
-          <text class="note n" x="30" y="215" text-anchor="start" data-d="1400">catches zombie connections</text>
-          <text class="note n" x="770" y="215" text-anchor="start" data-d="2200">0.1–0.4ms indexed queries</text>
+          <text class="note n" x="30" y="215" text-anchor="start">catches zombie connections</text>
+          <text class="note n" x="770" y="215" text-anchor="start">0.1–0.4ms indexed queries</text>
         </svg>
         </div>
       </section>
 
       <section class="pj-sec">
-        <h2 class="k head"><span>what broke</span></h2>
-        <div class="copy">
-          <p class="t"><b>Zombie Gateway Sockets:</b> Discord’s Gateway WebSocket drops into dead TCP connections without transmitting a close frame. The socket looks connected, but no traffic arrives. June monitors heartbeat acknowledgments with jittered intervals; if an interval elapses with no acknowledgment, the client immediately calls <code>socket.destroy()</code> and resumes the session. When clustering across multiple shards, spawns are staggered by 5,500ms to eliminate Discord identify rate limits.</p>
-          <p class="t"><b>Outbound SSRF &amp; DNS Rebinding (TOCTOU):</b> Diagnostic utilities (like <code>/screenshot</code> and the <code>/watch</code> sentinel) accept arbitrary user URLs. Naive HTTP clients re-resolve DNS on connect, allowing attackers to pass a validation check with a public IP and rebind to <code>127.0.0.1</code> or cloud metadata endpoints. June overrides Node's native transport <code>lookup</code> agent hook, validating all IPv4/IPv6 addresses against private and CGNAT blocks, and pins the TCP socket directly to the pre-validated IP address with a 10MB streaming byte cap.</p>
-          <p class="t"><b>ReDoS Event-Loop Starvation &amp; The "0" Guild Sentinel:</b> Malicious regular expressions in user utilities can starve Node's single-threaded event loop, delaying gateway heartbeats until Discord evicts the client. Regex execution is sandboxed in isolated <code>worker_threads</code> backed by a 500ms software watchdog timer. Additionally, when Discord introduced user-installable apps encoding DM interactions with a <code>"0"</code> guild sentinel, June introduced <code>specificGuildOwner()</code> to decouple user vs guild whitelisting and prevent erroneous access rejections.</p>
-        </div>
+        <h2 class="k head"><span>What broke</span></h2>
+        <div class="copy"><p>Discord sometimes stopped answering heartbeats without closing the socket. I made one task responsible for the heartbeat timer and the last reply. When a reply is missing, June reconnects and asks Discord to resume the session. <a href="/writing/zombie-sockets/">How I handled missed heartbeats</a></p><p>Checking a URL raised a different problem. The address June checked could differ from the one it connected to. <a href="/writing/ssrf-socket-pinning/">How I kept the two together</a></p></div>
       </section>
 
       <section class="pj-sec">
-        <h2 class="k head"><span>metrics</span></h2>
+        <h2 class="k head"><span>Measurements</span></h2>
         <p class="t dim">Live telemetry from June's operational endpoint through an edge worker, alongside verified engine benchmarks.</p>
         <div id="metrics" class="metrics">
           <div><b data-m="state">…</b><span>gateway state</span></div>
@@ -141,15 +111,24 @@
       </section>
 
       <section class="pj-sec">
-        <h2 class="k head"><span>next</span></h2>
-        <a class="pj-next" href="/work/johns-fitness/">johns fitness</a>
+        <h2 class="k head"><span>Try June</span></h2>
+        <p class="t">Try /ping for the edge worker or /status for June’s live status. Reminders run in this tab.</p>
+        <div class="demo">
+          <div class="term" id="jt" role="log">
+            <div>type /help to see the commands</div>
+          </div>
+          <div class="trow">
+            <span aria-hidden="true">&gt;</span><input id="ji" placeholder="/help" autocomplete="off" spellcheck="false" aria-label="June terminal command" />
+          </div>
+        </div>
+      </section>
+
+      <section class="pj-sec">
+        <h2 class="k head"><span>More work</span></h2>
+        <a class="pj-next" href="/work/johns-fitness/">Johns Fitness</a>
       </section>
     </main>
-
-    <footer class="k dim">
-      <span>© 2026 aby mathew</span>
-    </footer>
-    <script src="/js/lenis.min.js" defer></script>
-    <script src="/js/common.js" defer></script>
-  </body>
+<footer><a href="/">Aby Mathew</a><a href="mailto:aby@4ofl.dev">aby@4ofl.dev</a></footer>
+<script src="/june-status.js" defer></script>
+<script src="/js/june-terminal.js" defer></script>
 </html>

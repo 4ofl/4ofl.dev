@@ -1,50 +1,55 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>johns fitness · aby mathew · 4ofl</title>
-    <meta name="theme-color" content="#0b0b0d" />
-    <meta name="description" content="johns fitness · offline-first access control with BioMax biometric terminal, Win32 P/Invoke, and local SQLite WAL." />
-    <link rel="canonical" href="https://4ofl.dev/work/johns-fitness/" />
-    <meta property="og:type" content="article" />
-    <meta property="og:url" content="https://4ofl.dev/work/johns-fitness/" />
-    <meta property="og:title" content="johns fitness · 4ofl" />
-    <meta property="og:description" content="johns fitness · offline-first access control with BioMax biometric terminal, Win32 P/Invoke, and local SQLite WAL." />
-    <meta property="og:image" content="https://4ofl.dev/assets/og-johns-fitness.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://4ofl.dev/assets/og-johns-fitness.png" />
-    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/css/style.css" />
-    <noscript><style>.arch .n{opacity:1}.arch path{stroke-dashoffset:0}</style></noscript>
-  </head>
-  <body class="pj">
-    <a class="skip" href="#main">skip to content</a>
-    <header class="bar">
-      <div class="bar-inner">
-        <a class="logo" href="/">4ofl<i>.dev</i></a>
-        <nav class="pj-nav">
-          <a href="/#work">work</a>
-          <a href="/writing/">writing</a>
-          <a href="/#about">about</a>
-          <a href="/#contact">contact</a>
-        </nav>
-      </div>
-    </header>
-
-    <main id="main">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://4ofl.dev/work/johns-fitness/">
+<meta name="description" content="I moved 1,405 members out of an old Access database. Then I built a prototype that lets the gym keep checking people in when the internet goes down.">
+<title>Johns Fitness — Aby Mathew</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/pages.css">
+<a class="skip" href="#main">Skip to content</a>
+<header><a href="/"><strong>4ofl.dev</strong></a><nav><a href="/#work">Projects</a><a href="/writing/">Writing</a><a href="mailto:aby@4ofl.dev">Email</a></nav></header>
+<main id="main">
       <section class="pj-top">
-        <a class="k dim" href="/#work">← all work</a>
-        <h1 class="pj-title">johns fitness</h1>
-        <p class="sub">A gym system that keeps working when the internet doesn’t. BioMax biometric DSP matching, local SQLite WAL, and a transactional sync outbox.</p>
+        <a class="k dim" href="/#work">← Projects</a>
+        <h1 class="pj-title">Johns Fitness</h1>
+        <p class="sub">I moved 1,405 members out of an old Access database. Then I built a prototype that lets the gym keep checking people in when the internet goes down.</p>
         <p class="k"><em class="st st-build">prototype</em></p>
       </section>
 
+      <section class="pj-sec checkin-section">
+      <div class="checkin-demo" id="checkin-demo" tabindex="-1" role="group" aria-labelledby="checkin-title">
+        <div class="checkin-heading">
+          <h2 id="checkin-title">Try the door</h2>
+          <span class="k dim">browser simulation</span>
+        </div>
+        <p>Run a scan, then click “offline” to bring the connection back.</p>
+
+        <button id="fp" class="scan-btn k" type="button">Simulate scan <span aria-hidden="true">→</span></button>
+
+        <dl class="checkin-path k">
+          <div>
+            <dt>Internet</dt>
+            <dd><button id="net" class="network-toggle" type="button" aria-label="Demo network" aria-pressed="false">offline</button></dd>
+          </div>
+          <div class="relay-row">
+            <dt>Door relay</dt>
+            <dd id="door-state">locked</dd>
+          </div>
+          <div>
+            <dt>Local queue</dt>
+            <dd><strong id="q">0</strong> check-ins</dd>
+          </div>
+        </dl>
+
+        <p class="k checkin-result" id="jres" role="status">Waiting for a scan.</p>
+        <ul class="log" id="jlog" aria-label="Check-in history"></ul>
+        <p class="k dim" id="jdb">SQLite runs in your browser with sample records.</p>
+      </div>
+      </section>
+
       <section class="pj-sec">
-        <h2 class="k head"><span>facts</span></h2>
+        <h2 class="k head"><span>Project details</span></h2>
         <dl>
           <div class="r"><dt>what</dt><dd>offline-first access control · biometrics &amp; turnstiles</dd></div>
           <div class="r"><dt>hardware</dt><dd>BioMax N-Series terminal · optical &amp; facial DSP · dry-contact relay</dd></div>
@@ -57,78 +62,74 @@
       </section>
 
       <section class="pj-sec">
-        <h2 class="k head"><span>architecture</span><span>on-device DSP fast-path &amp; async transactional outbox</span></h2>
+        <h2 class="k head"><span>How it fits together</span></h2>
         <div class="arch-wrap" tabindex="0" role="region" aria-label="architecture diagram (scrollable)">
           <svg class="arch " viewBox="0 0 960 280" role="img" aria-label="johns fitness: biomax terminal to door relay, and tcp socket pool to .net 8 x86 daemon to local sqlite and sync outbox">
           <!-- Top Row (Fast Path) -->
-          <g class="n" data-d="0">
-            <rect x="30" y="40" width="180" height="72" rx="10"/>
+          <g class="n">
+            <rect x="30" y="40" width="180" height="72"/>
             <text x="120" y="74" text-anchor="middle">biomax terminal</text>
             <text class="sub" x="120" y="90" text-anchor="middle">1:N DSP match (NVRAM)</text>
           </g>
-          <path d="M210 76 L272 76" pathLength="1" data-d="200"/>
-          <polygon class="n ah" points="280,76 272,71.5 272,80.5" data-d="600"/>
+          <path d="M210 76 L272 76" pathLength="1"/>
+          <polygon class="n ah" points="280,76 272,71.5 272,80.5"/>
 
-          <g class="n" data-d="400">
-            <rect x="280" y="40" width="180" height="72" rx="10"/>
+          <g class="n">
+            <rect x="280" y="40" width="180" height="72"/>
             <text x="370" y="74" text-anchor="middle">door relay</text>
             <text class="sub" x="370" y="90" text-anchor="middle">5000ms pulse (&lt; 15ms)</text>
           </g>
 
-          <text class="note n" x="490" y="74" text-anchor="start" data-d="600">← &lt; 15ms autonomous fast-path</text>
-          <text class="sub note n" x="490" y="90" text-anchor="start" data-d="700">the door is physically decoupled from host and cloud</text>
+          <text class="note n" x="490" y="74" text-anchor="start">← &lt; 15ms autonomous fast-path</text>
+          <text class="sub note n" x="490" y="90" text-anchor="start">the door is physically decoupled from host and cloud</text>
 
           <!-- Branch to Bottom Row (Audit & Outbox Path) -->
-          <path d="M120 112 L120 162" pathLength="1" data-d="700"/>
-          <polygon class="n ah" points="120,170 115.5,162 124.5,162" data-d="1100"/>
+          <path d="M120 112 L120 162" pathLength="1"/>
+          <polygon class="n ah" points="120,170 115.5,162 124.5,162"/>
 
-          <g class="n" data-d="900">
-            <rect x="30" y="170" width="180" height="72" rx="10"/>
+          <g class="n">
+            <rect x="30" y="170" width="180" height="72"/>
             <text x="120" y="204" text-anchor="middle">tcp socket pool</text>
             <text class="sub" x="120" y="220" text-anchor="middle">port 5005 gym lan</text>
           </g>
-          <path d="M210 206 L272 206" pathLength="1" data-d="1100"/>
-          <polygon class="n ah" points="280,206 272,201.5 272,210.5" data-d="1500"/>
+          <path d="M210 206 L272 206" pathLength="1"/>
+          <polygon class="n ah" points="280,206 272,201.5 272,210.5"/>
 
-          <g class="n" data-d="1300">
-            <rect x="280" y="170" width="190" height="72" rx="10"/>
+          <g class="n">
+            <rect x="280" y="170" width="190" height="72"/>
             <text x="375" y="204" text-anchor="middle">.net 8 x86 daemon</text>
             <text class="sub" x="375" y="220" text-anchor="middle">win32 P/Invoke interop</text>
           </g>
-          <path d="M470 206 L532 206" pathLength="1" data-d="1500"/>
-          <polygon class="n ah" points="540,206 532,201.5 532,210.5" data-d="1900"/>
+          <path d="M470 206 L532 206" pathLength="1"/>
+          <polygon class="n ah" points="540,206 532,201.5 532,210.5"/>
 
-          <g class="n" data-d="1700">
-            <rect x="540" y="170" width="180" height="72" rx="10"/>
+          <g class="n">
+            <rect x="540" y="170" width="180" height="72"/>
             <text x="630" y="204" text-anchor="middle">local sqlite</text>
             <text class="sub" x="630" y="220" text-anchor="middle">wal · 1,405 members</text>
           </g>
-          <path d="M720 206 L772 206" pathLength="1" data-d="1900"/>
-          <polygon class="n ah" points="780,206 772,201.5 772,210.5" data-d="2300"/>
+          <path d="M720 206 L772 206" pathLength="1"/>
+          <polygon class="n ah" points="780,206 772,201.5 772,210.5"/>
 
-          <g class="n" data-d="2100">
-            <rect x="780" y="170" width="150" height="72" rx="10"/>
+          <g class="n">
+            <rect x="780" y="170" width="150" height="72"/>
             <text x="855" y="204" text-anchor="middle">sync outbox</text>
             <text class="sub" x="855" y="220" text-anchor="middle">cloud sync</text>
           </g>
 
-          <text class="note n" x="490" y="132" text-anchor="start" data-d="1500">biometrics quarantined on gym LAN · zero bytes leave premise</text>
+          <text class="note n" x="490" y="132" text-anchor="start">biometrics quarantined on gym LAN · zero bytes leave premise</text>
         </svg>
         </div>
       </section>
 
       <section class="pj-sec">
-        <h2 class="k head"><span>why local-first</span></h2>
-        <div class="copy">
-          <p class="t"><b>Autonomous Hardware Fast-Path:</b> Gyms face severe morning ISP dropouts. If a turnstile depends on an external API or cloud webhook, dozens of members are stranded outside at 6:00 AM. In this architecture, biometric template verification (1:N DSP minutiae matching) and the 5,000ms dry-contact relay pulse occur entirely on-board the BioMax terminal hardware in <b>under 15 milliseconds</b>. Neither the local host PC nor the cloud is in the critical path to open the door.</p>
-          <p class="t"><b>Win32 Unmanaged Interop (.NET 8 x86):</b> The commercial biometric SDK (<code>FK623Attend.dll</code>) is an unmanaged 32-bit Win32 library communicating over raw TCP binary sockets on Port 5005. Rather than tolerating out-of-process IPC overhead, the edge background daemon compiles strictly to <code>.NET 8 x86 (win-x86)</code> with high-performance P/Invoke interop and synchronized socket pools managed by <code>BiomaxGlobalLock</code>.</p>
-          <p class="t"><b>Transactional Outbox &amp; Biometric Quarantine:</b> When internet connectivity drops, the gym operates at 100% autonomy—turnstile scans, POS registrations, and Day Book drawer accounting continue offline. A Transactional Outbox pattern (<code>SyncOutboxEvents</code>) batches attendance records with exponential backoff. In strict compliance with DPDP and GDPR, the sync worker permanently blocks biometric templates and hardware NVRAM dumps from syncing to the cloud: biometrics stay quarantined on the gym LAN, backed up solely to an on-premise encrypted SQLite vault for instant fleet recovery.</p>
-        </div>
+        <h2 class="k head"><span>Working offline</span></h2>
+        <div class="copy"><p>The reader checks a member’s fingerprint locally and can open the door even if the PC is offline. The Windows service records the visit in SQLite and queues it for sync. Only attendance records leave the gym.</p><p>The reader came with a 32-bit Windows library. I built the .NET service for x86 so it could call the library directly.</p><p><a href="/writing/mdb-to-sqlite-wal/">How I moved 1,405 records out of Access</a></p></div>
       </section>
 
       <section class="pj-sec">
-        <h2 class="k head"><span>metrics</span></h2>
-        <p class="t dim">Measured benchmarks across the pilot migration at Johns Fitness Gym (1,405 members migrated). Never estimated or faked.</p>
+        <h2 class="k head"><span>Measurements</span></h2>
+        <p class="t dim">Figures from the pilot migration and hardware bench tests.</p>
         <div class="metrics">
           <div><b>&lt; 15 ms</b><span>scan-to-relay latency</span></div>
           <div><b>&lt; 1.8 ms</b><span>sqlite 1.4k member lookup</span></div>
@@ -140,15 +141,10 @@
       </section>
 
       <section class="pj-sec">
-        <h2 class="k head"><span>next</span></h2>
-        <a class="pj-next" href="/work/citecamp/">citecamp</a>
+        <h2 class="k head"><span>More work</span></h2>
+        <a class="pj-next" href="/work/citecamp/">Citecamp</a>
       </section>
     </main>
-
-    <footer class="k dim">
-      <span>© 2026 aby mathew</span>
-    </footer>
-    <script src="/js/lenis.min.js" defer></script>
-    <script src="/js/common.js" defer></script>
-  </body>
+<footer><a href="/">Aby Mathew</a><a href="mailto:aby@4ofl.dev">aby@4ofl.dev</a></footer>
+<script src="/js/checkin.js" defer></script>
 </html>
