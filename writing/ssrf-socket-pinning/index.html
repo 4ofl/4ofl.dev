@@ -1,44 +1,19 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Socket-Level IP Pinning &amp; Anti-SSRF in Node.js · aby mathew</title>
-    <meta name="theme-color" content="#0b0b0d" />
-    <meta name="description" content="Why naive URL validation fails against DNS rebinding (TOCTOU attacks), and how hooking Node.js agent lookup hooks pins TCP handshakes to validated IPs." />
-    <link rel="canonical" href="https://4ofl.dev/writing/ssrf-socket-pinning/" />
-    <meta property="og:type" content="article" />
-    <meta property="og:url" content="https://4ofl.dev/writing/ssrf-socket-pinning/" />
-    <meta property="og:title" content="Socket-Level IP Pinning &amp; Anti-SSRF in Node.js" />
-    <meta property="og:description" content="Defeating DNS rebinding and TOCTOU vulnerabilities by enforcing IP verification at the TCP socket layer." />
-    <meta property="og:image" content="https://4ofl.dev/assets/social-card.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://4ofl.dev/assets/social-card.png" />
-    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/css/style.css" />
-  </head>
-  <body class="pj">
-    <a class="skip" href="#main">skip to content</a>
-    <header class="bar">
-      <div class="bar-inner">
-        <a class="logo" href="/">4ofl<i>.dev</i></a>
-        <nav class="pj-nav">
-          <a href="/#work">work</a>
-          <a href="/writing/">writing</a>
-          <a href="/#about">about</a>
-          <a href="/#contact">contact</a>
-        </nav>
-      </div>
-    </header>
-
-    <main id="main">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://4ofl.dev/writing/ssrf-socket-pinning/">
+<meta name="description" content="How June checks the destination of a user-submitted URL before opening a connection.">
+<title>Checking where a URL connects — Aby Mathew</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/pages.css">
+<a class="skip" href="#main">Skip to content</a>
+<header><a href="/"><strong>4ofl.dev</strong></a><nav><a href="/#work">Projects</a><a href="/writing/">Writing</a><a href="mailto:aby@4ofl.dev">Email</a></nav></header>
+<main id="main">
       <section class="pj-top">
-        <a class="k dim" href="/writing/">← all writing</a>
-        <h1 class="pj-title writing-title">socket-level anti-ssrf</h1>
-        <p class="sub">Defeating DNS rebinding and TOCTOU attacks in Node.js by validating and pinning remote IP addresses during the TCP handshake.</p>
+        <a class="k dim" href="/writing/">← Writing</a>
+        <h1 class="pj-title writing-title">Checking where a URL connects</h1>
+        <p class="sub">How June checks the destination of a user-submitted URL before opening a connection.</p>
         <p class="k dim">2026-10-24 · 7 min read · systems &amp; network security</p>
       </section>
 
@@ -244,12 +219,6 @@ export function createSizeCapStream(maxBytes = 10 * 1024 * 1024) {
         <a class="pj-next" href="/writing/zombie-sockets/">zombie websockets →</a>
       </section>
     </main>
+<footer><a href="/">Aby Mathew</a><a href="mailto:aby@4ofl.dev">aby@4ofl.dev</a></footer>
 
-    <footer class="k dim">
-      <span>© 2026 aby mathew · <span class="avail">summer/fall '26</span></span>
-    </footer>
-    <script src="/js/lenis.min.js" defer></script>
-    <script src="/js/common.js" defer></script>
-  </body>
 </html>
-
